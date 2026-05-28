@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0B0B0C" />
+    <meta
+      name="description"
+      content="Generic luxurious e-commerce landing page template for Luxury Watches & Premium Pens."
+      data-i18n-meta="description"
+    />
+
+    <!--
+      TEMPLATE: Luxury Watches & Premium Pens (Generic)
+      - Replace BRAND_LOGO text with your logo SVG/PNG.
+      - Replace PRODUCT_IMAGE_PLACEHOLDER with your transparent PNG product renders.
+      - Replace product names, prices, and links as needed.
+    -->
+
+    <title>Luxury Watches & Premium Pens — Landing Template</title>
+
+    <!-- Premium Arabic/English dual-font setup (generic + easily swappable) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Montserrat:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- AOS (Animate On Scroll) — CDN -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- =======================================================
+      Sticky Glass Navigation
+      - Mobile: hamburger opens full-screen overlay menu
+    ======================================================== -->
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="#" aria-label="Home">
+          <span class="brand__mark" aria-hidden="true">◇</span>
+          <span class="brand__text">BRAND_LOGO</span>
+        </a>
+
+        <button
+          class="nav__toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-controls="navOverlay"
+          aria-expanded="false"
+          data-nav-toggle
+          data-i18n-aria
+          data-en-aria="Open menu"
+          data-ar-aria="فتح القائمة"
+        >
+          <span class="nav__toggle-lines" aria-hidden="true"></span>
+        </button>
+
+        <div class="nav__links" data-nav-desktop>
+          <a
+            href="#collections"
+            data-i18n
+            data-en="Collections"
+            data-ar="المجموعات"
+          ></a>
+          <a href="#products" data-i18n data-en="Products" data-ar="المنتجات"></a>
+          <a href="#features" data-i18n data-en="Craft" data-ar="الحِرفة"></a>
+          <a href="#footer" data-i18n data-en="Support" data-ar="الدعم"></a>
+        </div>
+
+        <div class="nav__actions">
+          <!-- Language toggle (EN/AR) -->
+          <button
+            class="lang-toggle"
+            type="button"
+            data-lang-toggle
+            data-i18n-aria
+            data-en-aria="Switch language to Arabic"
+            data-ar-aria="تغيير اللغة إلى الإنجليزية"
+          >
+            <span class="lang-toggle__label" data-lang-label>العربية</span>
+          </button>
+
+          <!-- Search is a UI placeholder. Wire to your search later. -->
+          <button
+            class="icon-btn"
+            type="button"
+            aria-label="Search"
+            data-i18n-aria
+            data-en-aria="Search"
+            data-ar-aria="بحث"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M10.5 3a7.5 7.5 0 1 1 0 15A7.5 7.5 0 0 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Zm9.65 14.24-3.2-3.2a1 1 0 0 0-1.42 1.41l3.2 3.2a1 1 0 0 0 1.42-1.41Z"
+              />
+            </svg>
+          </button>
+          <button
+            class="icon-btn"
+            type="button"
+            aria-label="Cart"
+            data-i18n-aria
+            data-en-aria="Cart"
+            data-ar-aria="سلة التسوق"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M7 6h14l-1.7 8.2A3 3 0 0 1 16.36 17H9.2a3 3 0 0 1-2.95-2.4L4.7 5.5H2a1 1 0 1 1 0-2h3.5a1 1 0 0 1 .98.8L7 6Zm1.24 2 1.01 5.1A1 1 0 0 0 10.23 14h6.13a1 1 0 0 0 .98-.8L18.6 8H8.24ZM9.5 21a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm7 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"
+              />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile overlay -->
+      <div class="nav-overlay" id="navOverlay" hidden data-nav-overlay>
+        <div
+          class="nav-overlay__glass"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          data-i18n-aria
+          data-en-aria="Menu"
+          data-ar-aria="القائمة"
+        >
+          <div class="nav-overlay__top">
+            <span class="nav-overlay__brand">BRAND_LOGO</span>
+            <button
+              class="icon-btn"
+              type="button"
+              aria-label="Close menu"
+              data-nav-close
+              data-i18n-aria
+              data-en-aria="Close menu"
+              data-ar-aria="إغلاق القائمة"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d="M18.3 5.7a1 1 0 0 1 0 1.4L13.4 12l4.9 4.9a1 1 0 1 1-1.4 1.4L12 13.4l-4.9 4.9a1 1 0 1 1-1.4-1.4l4.9-4.9-4.9-4.9a1 1 0 0 1 1.4-1.4l4.9 4.9 4.9-4.9a1 1 0 0 1 1.4 0Z"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <div class="nav-overlay__links">
+            <a
+              href="#collections"
+              data-nav-link
+              data-i18n
+              data-en="Collections"
+              data-ar="المجموعات"
+            ></a>
+            <a href="#products" data-nav-link data-i18n data-en="Products" data-ar="المنتجات"></a>
+            <a href="#features" data-nav-link data-i18n data-en="Craft" data-ar="الحِرفة"></a>
+            <a href="#footer" data-nav-link data-i18n data-en="Support" data-ar="الدعم"></a>
+          </div>
+
+          <div class="nav-overlay__cta">
+            <a
+              class="btn btn--primary"
+              href="#products"
+              data-nav-link
+              data-i18n
+              data-en="Explore the Collection"
+              data-ar="استكشف المجموعة"
+            ></a>
+            <p
+              class="muted"
+              data-i18n
+              data-en="Generic template — replace text, products, and links freely."
+              data-ar="قالب عام — بدّل النصوص والمنتجات والروابط بكل سهولة."
+            ></p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- =======================================================
+        Hero (Cinematic + 3D Tilt)
+        - Product image container is a placeholder; swap it with your PNG.
+      ======================================================== -->
+      <section class="hero" aria-label="Hero">
+        <div class="hero__bg" aria-hidden="true"></div>
+
+        <div class="container hero__grid">
+          <div class="hero__copy" data-aos="fade-up" data-aos-duration="1200">
+            <p
+              class="kicker"
+              data-i18n
+              data-en="Luxury Watches & Premium Pens"
+              data-ar="ساعات فاخرة وأقلام راقية"
+            >
+              <span class="kicker__dot" aria-hidden="true"></span>
+            </p>
+
+            <h1
+              class="hero__title"
+              data-i18n
+              data-en="Timeless Elegance / Masterpiece of Craftsmanship"
+              data-ar="أناقة خالدة / تحفة من الإتقان"
+            ></h1>
+
+            <p
+              class="hero__subtitle"
+              data-i18n
+              data-en="A generic, premium landing experience designed for high-end collections — crafted for conversion, built for customization."
+              data-ar="تجربة هبوط فاخرة وعامة مصممة للمجموعات الراقية — مُهيّأة للتحويل وسهلة التخصيص."
+            ></p>
+
+            <div class="hero__actions">
+              <a
+                class="btn btn--primary"
+                href="#products"
+                data-i18n
+                data-en="Shop Featured"
+                data-ar="تسوّق المختارات"
+              ></a>
+              <a
+                class="btn btn--ghost"
+                href="#collections"
+                data-i18n
+                data-en="View Collections"
+                data-ar="عرض المجموعات"
+              ></a>
+            </div>
+
+            <div class="hero__trust" aria-label="Trust badges">
+              <div class="badge">
+                <span class="badge__label" data-i18n data-en="Secure Checkout" data-ar="دفع آمن"></span>
+              </div>
+              <div class="badge">
+                <span
+                  class="badge__label"
+                  data-i18n
+                  data-en="Worldwide Shipping"
+                  data-ar="شحن عالمي"
+                ></span>
+              </div>
+              <div class="badge">
+                <span
+                  class="badge__label"
+                  data-i18n
+                  data-en="Premium Support"
+                  data-ar="دعم راقٍ"
+                ></span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="hero__media tilt"
+            data-tilt
+            data-tilt-depth="40"
+            data-aos="zoom-out"
+            data-aos-duration="1200"
+            aria-label="Featured watch"
+            data-i18n-aria
+            data-en-aria="Featured watch"
+            data-ar-aria="ساعة مميزة"
+          >
+            <div class="hero__media-frame">
+              <div class="hero__media-glow" aria-hidden="true"></div>
+              <!--
+                HERO WATCH (Generic, unbranded)
+                - Swap the src with your own transparent PNG render later.
+                - Floating/breathing motion is pure CSS, while the outer container keeps interactive 3D tilt on desktop.
+              -->
+              <div class="hero__watch-wrap" aria-hidden="true">
+                <img
+                  class="hero__watch"
+                  src="https://pngimg.com/uploads/watches/watches_PNG9865.png"
+                  alt="Generic luxury steel watch with deep blue dial (placeholder PNG)"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+        Collections / Category Switcher (Tabs)
+      ======================================================== -->
+      <section class="section" id="collections" aria-label="Collections">
+        <div class="container">
+          <div class="section__head" data-aos="fade-up" data-aos-duration="1200">
+            <h2 class="section__title" data-i18n data-en="Curated Collections" data-ar="مجموعات مختارة"></h2>
+            <p
+              class="section__subtitle"
+              data-i18n
+              data-en="Switch categories to preview a clean, responsive grid — built with a luxury minimal aesthetic."
+              data-ar="بدّل الفئات لعرض شبكة أنيقة ومتجاوبة — بتصميم فاخر وبسيط."
+            ></p>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Product categories">
+            <button
+              class="tab is-active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-category="watches"
+              data-i18n
+              data-en="Exclusive Watches"
+              data-ar="ساعات حصرية"
+            >
+            </button>
+            <button
+              class="tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-category="pens"
+              data-i18n
+              data-en="Premium Pens"
+              data-ar="أقلام راقية"
+            >
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+        Products Grid (AOS + 3D Cards)
+      ======================================================== -->
+      <section class="section section--tight" id="products" aria-label="Products">
+        <div class="container">
+          <div class="products__toolbar" data-aos="fade-up" data-aos-duration="1200">
+            <h3 class="products__title" data-i18n data-en="Featured Products" data-ar="منتجات مميزة"></h3>
+            <p
+              class="muted"
+              data-i18n
+              data-en="Placeholder items — replace with your real catalog."
+              data-ar="عناصر تجريبية — استبدلها بكتالوجك الحقيقي."
+            ></p>
+          </div>
+
+          <div class="grid" data-grid>
+            <!-- WATCHES -->
+            <article
+              class="card tilt"
+              data-tilt
+              data-item
+              data-category="watches"
+              data-aos="fade-up"
+              data-aos-duration="1200"
+            >
+              <div class="card__media">
+                <div class="card__tag" data-i18n data-en="Limited" data-ar="إصدار محدود"></div>
+                <div class="card__img placeholder">
+                  <span>WATCH_IMAGE</span>
+                </div>
+              </div>
+              <div class="card__body">
+                <h4 class="card__title" data-i18n data-en="Chrono Signature" data-ar="كرونو سيغنتشر"></h4>
+                <p
+                  class="card__desc"
+                  data-i18n
+                  data-en="Matte dial, refined case, premium strap."
+                  data-ar="مينا مطفية، هيكل مصقول، سوار فاخر."
+                ></p>
+                <div class="card__meta">
+                  <span class="price">$000</span>
+                  <a
+                    class="link"
+                    href="#"
+                    aria-label="View Chrono Signature"
+                    data-i18n
+                    data-en="View"
+                    data-ar="عرض"
+                    data-i18n-aria
+                    data-en-aria="View Chrono Signature"
+                    data-ar-aria="عرض كرونو سيغنتشر"
+                  ></a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="card tilt"
+              data-tilt
+              data-item
+              data-category="watches"
+              data-aos="fade-up"
+              data-aos-duration="1200"
+              data-aos-delay="80"
+            >
+              <div class="card__media">
+                <div class="card__tag" data-i18n data-en="New" data-ar="جديد"></div>
+                <div class="card__img placeholder">
+                  <span>WATCH_IMAGE</span>
+                </div>
+              </div>
+              <div class="card__body">
+                <h4 class="card__title" data-i18n data-en="Midnight Atelier" data-ar="ميدنايت أتيليه"></h4>
+                <p
+                  class="card__desc"
+                  data-i18n
+                  data-en="Sapphire glass, precise movement, sleek profile."
+                  data-ar="زجاج ياقوتي، حركة دقيقة، تصميم انسيابي."
+                ></p>
+                <div class="card__meta">
+                  <span class="price">$000</span>
+                  <a
+                    class="link"
+                    href="#"
+                    aria-label="View Midnight Atelier"
+                    data-i18n
+                    data-en="View"
+                    data-ar="عرض"
+                    data-i18n-aria
+                    data-en-aria="View Midnight Atelier"
+                    data-ar-aria="عرض ميدنايت أتيليه"
+                  ></a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="card tilt"
+              data-tilt
+              data-item
+              data-category="watches"
+              data-aos="fade-up"
+              data-aos-duration="1200"
+              data-aos-delay="160"
+            >
+              <div class="card__media">
+                <div class="card__tag" data-i18n data-en="Classic" data-ar="كلاسيكي"></div>
+                <div class="card__img placeholder">
+                  <span>WATCH_IMAGE</span>
+                </div>
+              </div>
+              <div class="card__body">
+                <h4 class="card__title" data-i18n data-en="Heritage Minimal" data-ar="هيريتج مينيمال"></h4>
+                <p
+                  class="card__desc"
+                  data-i18n
+                  data-en="Pure lines, quiet luxury, timeless detailing."
+                  data-ar="خطوط نقية، فخامة هادئة، تفاصيل خالدة."
+                ></p>
+                <div class="card__meta">
+                  <span class="price">$000</span>
+                  <a
+                    class="link"
+                    href="#"
+                    aria-label="View Heritage Minimal"
+                    data-i18n
+                    data-en="View"
+                    data-ar="عرض"
+                    data-i18n-aria
+                    data-en-aria="View Heritage Minimal"
+                    data-ar-aria="عرض هيريتج مينيمال"
+                  ></a>
+                </div>
+              </div>
+            </article>
+
+            <!-- PENS -->
+            <article
+              class="card tilt"
+              data-tilt
+              data-item
+              data-category="pens"
+              data-aos="fade-up"
+              data-aos-duration="1200"
+            >
+              <div class="card__media">
+                <div class="card__tag" data-i18n data-en="Craft" data-ar="حِرفة"></div>
+                <div class="card__img placeholder">
+                  <span>PEN_IMAGE</span>
+                </div>
+              </div>
+              <div class="card__body">
+                <h4 class="card__title" data-i18n data-en="Signature Fountain" data-ar="سيغنتشر فاونتن"></h4>
+                <p
+                  class="card__desc"
+                  data-i18n
+                  data-en="Smooth flow, balanced weight, gold-toned trim."
+                  data-ar="انسياب ناعم، وزن متوازن، لمسات ذهبية."
+                ></p>
+                <div class="card__meta">
+                  <span class="price">$000</span>
+                  <a
+                    class="link"
+                    href="#"
+                    aria-label="View Signature Fountain"
+                    data-i18n
+                    data-en="View"
+                    data-ar="عرض"
+                    data-i18n-aria
+                    data-en-aria="View Signature Fountain"
+                    data-ar-aria="عرض سيغنتشر فاونتن"
+                  ></a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="card tilt"
+              data-tilt
+              data-item
+              data-category="pens"
+              data-aos="fade-up"
+              data-aos-duration="1200"
+              data-aos-delay="80"
+            >
+              <div class="card__media">
+                <div class="card__tag" data-i18n data-en="Premium" data-ar="راقي"></div>
+                <div class="card__img placeholder">
+                  <span>PEN_IMAGE</span>
+                </div>
+              </div>
+              <div class="card__body">
+                <h4 class="card__title" data-i18n data-en="Executive Roller" data-ar="إكزكيوتيف رولر"></h4>
+                <p
+                  class="card__desc"
+                  data-i18n
+                  data-en="Minimal silhouette with a precise, modern feel."
+                  data-ar="تصميم بسيط بإحساس عصري ودقة عالية."
+                ></p>
+                <div class="card__meta">
+                  <span class="price">$000</span>
+                  <a
+                    class="link"
+                    href="#"
+                    aria-label="View Executive Roller"
+                    data-i18n
+                    data-en="View"
+                    data-ar="عرض"
+                    data-i18n-aria
+                    data-en-aria="View Executive Roller"
+                    data-ar-aria="عرض إكزكيوتيف رولر"
+                  ></a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="card tilt"
+              data-tilt
+              data-item
+              data-category="pens"
+              data-aos="fade-up"
+              data-aos-duration="1200"
+              data-aos-delay="160"
+            >
+              <div class="card__media">
+                <div class="card__tag" data-i18n data-en="Limited" data-ar="إصدار محدود"></div>
+                <div class="card__img placeholder">
+                  <span>PEN_IMAGE</span>
+                </div>
+              </div>
+              <div class="card__body">
+                <h4 class="card__title" data-i18n data-en="Noir Edition" data-ar="نوار إديشن"></h4>
+                <p
+                  class="card__desc"
+                  data-i18n
+                  data-en="Deep finish, matte texture, luxurious grip."
+                  data-ar="تشطيب عميق، ملمس مطفي، قبضة فاخرة."
+                ></p>
+                <div class="card__meta">
+                  <span class="price">$000</span>
+                  <a
+                    class="link"
+                    href="#"
+                    aria-label="View Noir Edition"
+                    data-i18n
+                    data-en="View"
+                    data-ar="عرض"
+                    data-i18n-aria
+                    data-en-aria="View Noir Edition"
+                    data-ar-aria="عرض نوار إديشن"
+                  ></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+        Features / Benefits (3 columns)
+      ======================================================== -->
+      <section class="section" id="features" aria-label="Features">
+        <div class="container">
+          <div class="section__head" data-aos="fade-up" data-aos-duration="1200">
+            <h2 class="section__title" data-i18n data-en="Crafted for Excellence" data-ar="مصنوع للتميّز"></h2>
+            <p
+              class="section__subtitle"
+              data-i18n
+              data-en="Showcase your differentiators with clean icons and short, high-impact copy."
+              data-ar="اعرض نقاط تميّزك بأيقونات نظيفة ونصوص قصيرة عالية التأثير."
+            ></p>
+          </div>
+
+          <div class="features">
+            <div class="feature" data-aos="fade-up" data-aos-duration="1200">
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path
+                    d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm1 3a1 1 0 0 0-2 0v5.2c0 .27.1.52.29.71l3.3 3.3a1 1 0 1 0 1.42-1.42L13 11.78V7Z"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature__title" data-i18n data-en="Precision Movement" data-ar="حركة دقيقة"></h3>
+              <p
+                class="feature__text"
+                data-i18n
+                data-en="Engineered accuracy and refined performance — premium quality, generic wording."
+                data-ar="دقة هندسية وأداء راقٍ — جودة ممتازة بصياغة عامة قابلة للتخصيص."
+              ></p>
+            </div>
+
+            <div
+              class="feature"
+              data-aos="fade-up"
+              data-aos-duration="1200"
+              data-aos-delay="100"
+            >
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path
+                    d="M7 3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v3h2a1 1 0 0 1 0 2h-2v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V8H5a1 1 0 0 1 0-2h2V3Zm2 5v12h6V8H9Zm0-4v2h6V4H9Z"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature__title" data-i18n data-en="Handcrafted Details" data-ar="تفاصيل يدوية"></h3>
+              <p
+                class="feature__text"
+                data-i18n
+                data-en="Carefully finished surfaces, elegant forms, and subtle gold accents."
+                data-ar="أسطح مُتقنة، أشكال أنيقة، ولمسات ذهبية هادئة."
+              ></p>
+            </div>
+
+            <div
+              class="feature"
+              data-aos="fade-up"
+              data-aos-duration="1200"
+              data-aos-delay="200"
+            >
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path
+                    d="M12 2 4 6v7c0 5 3.4 9.4 8 10 4.6-.6 8-5 8-10V6l-8-4Zm0 2.2 6 3v7.8c0 3.7-2.3 7-6 7.8-3.7-.8-6-4.1-6-7.8V7.2l6-3ZM11 7a1 1 0 0 1 2 0v6a1 1 0 0 1-2 0V7Zm1 10.5a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature__title" data-i18n data-en="Lifetime Warranty" data-ar="ضمان مدى الحياة"></h3>
+              <p
+                class="feature__text"
+                data-i18n
+                data-en="A confident promise — replace policy wording with your real terms."
+                data-ar="وعد واثق — استبدل صياغة الضمان بشروطك الفعلية."
+              ></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =======================================================
+      Footer (multi-column, generic)
+    ======================================================== -->
+    <footer class="footer" id="footer" aria-label="Footer">
+      <div class="container footer__grid">
+        <div class="footer__brand">
+          <div class="footer__logo">BRAND_LOGO</div>
+          <p
+            class="muted"
+            data-i18n
+            data-en="A modern, luxurious template for premium e-commerce experiences. Replace placeholders and publish."
+            data-ar="قالب حديث وفاخر لتجارب تجارة إلكترونية راقية. بدّل العناصر التجريبية ثم انشر."
+          ></p>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__title" data-i18n data-en="Shop" data-ar="التسوق"></h4>
+          <a href="#products" data-i18n data-en="Featured" data-ar="مختارات"></a>
+          <a href="#collections" data-i18n data-en="Collections" data-ar="المجموعات"></a>
+          <a href="#features" data-i18n data-en="Craft" data-ar="الحِرفة"></a>
+          <a href="#" data-i18n data-en="Gift Cards" data-ar="بطاقات هدايا"></a>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__title" data-i18n data-en="Company" data-ar="الشركة"></h4>
+          <a href="#" data-i18n data-en="About" data-ar="من نحن"></a>
+          <a href="#" data-i18n data-en="Careers" data-ar="الوظائف"></a>
+          <a href="#" data-i18n data-en="Press" data-ar="الإعلام"></a>
+          <a href="#" data-i18n data-en="Sustainability" data-ar="الاستدامة"></a>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__title" data-i18n data-en="Support" data-ar="الدعم"></h4>
+          <a href="#" data-i18n data-en="Contact" data-ar="تواصل معنا"></a>
+          <a href="#" data-i18n data-en="Shipping" data-ar="الشحن"></a>
+          <a href="#" data-i18n data-en="Returns" data-ar="الاسترجاع"></a>
+          <a href="#" data-i18n data-en="FAQ" data-ar="الأسئلة الشائعة"></a>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__title" data-i18n data-en="Social" data-ar="التواصل"></h4>
+          <a href="#" aria-label="Social link 1">SOCIAL_LINK</a>
+          <a href="#" aria-label="Social link 2">SOCIAL_LINK</a>
+          <a href="#" aria-label="Social link 3">SOCIAL_LINK</a>
+        </div>
+      </div>
+
+      <div class="container footer__bottom">
+        <p
+          class="muted"
+          data-i18n
+          data-en="© {year} BRAND_NAME. All rights reserved. (Generic placeholder)"
+          data-ar="© {year} BRAND_NAME. جميع الحقوق محفوظة. (نص عام)"
+          data-i18n-template="year"
+        >
+          © <span data-year></span> BRAND_NAME. All rights reserved. (Generic placeholder)
+        </p>
+        <div class="footer__legal">
+          <a href="#" data-i18n data-en="Privacy" data-ar="الخصوصية"></a>
+          <a href="#" data-i18n data-en="Terms" data-ar="الشروط"></a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
+
